@@ -78,98 +78,125 @@ JWT (JSON Web Token): Secure login authentication and protected routes
 
 ---
 
-# 📁 Project Structure
+## 📁 Project Structure
 
-```
-DashRide
-│
-├── client
-│   ├── src
-│   │   ├── components
-│   │   ├── pages
-│   │   ├── context
-│   │   └── App.js
-│   │
-│   └── package.json
-│
-├── server
-│   ├── controllers
-│   ├── routes
-│   ├── models
-│   ├── middleware
-│   └── server.js
-│
-├── .env
+```text
+DashRide-main/
+├── Backend/
+│   ├── controllers/
+│   │   ├── captain.controller.js
+│   │   ├── map.controller.js
+│   │   ├── ride.controller.js
+│   │   └── user.controller.js
+│   ├── db/
+│   │   └── db.js
+│   ├── middlewares/
+│   │   └── auth.middleware.js
+│   ├── models/
+│   │   ├── blacklistToken.model.js
+│   │   ├── captain.model.js
+│   │   ├── ride.model.js
+│   │   └── user.model.js
+│   ├── routes/
+│   │   ├── captain.routes.js
+│   │   ├── maps.routes.js
+│   │   ├── ride.routes.js
+│   │   └── user.routes.js
+│   ├── services/
+│   │   ├── captain.service.js
+│   │   ├── maps.service.js
+│   │   ├── ride.service.js
+│   │   └── user.service.js
+│   ├── app.js
+│   ├── server.js
+│   ├── socket.js
+│   ├── package.json
+│   └── .env
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   ├── main.jsx
+│   │   └── vite.config.js
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── tailwind.config.js
+│   ├── postcss.config.js
+│   └── .env
+├── .gitignore
 └── README.md
 ```
 
 ---
 
-# 🏁 Getting Started
+## 🏁 Getting Started
 
-Follow these steps to run DashRide locally.
+### Prerequisites
 
----
-
-## Prerequisites
-
-Ensure the following are installed:
-
-Node.js (v16 or higher)  
-MongoDB (local installation or MongoDB Atlas)  
-npm or yarn  
-A modern web browser  
+- Node.js (v16 or newer)
+- npm
+- MongoDB Atlas or local MongoDB instance
+- Web browser
 
 ---
 
-# ⚙️ Installation
+## Backend Setup
 
-### Clone the Repository
-
-```
-git clone https://github.com/your-username/dashride.git
-cd dashride
-```
-
-### Install Dependencies
-
-Install backend dependencies:
-
-```
-cd server
+```bash
+cd Backend
 npm install
 ```
 
-Install frontend dependencies:
+Create `Backend/.env` with your configuration:
 
-```
-cd ../client
-npm install
+```env
+DB_CONNECT=mongodb+srv://prathmesh_sarwade:SkNVPROs1RUR0w0O@dashride.ultrmby.mongodb.net/?appName=Dashride
+JWT_SECRET=your_jwt_secret_here
+PORT=4000
 ```
 
 ---
 
-# ▶️ Running the Application
+## Frontend Setup
 
-Start the backend server:
-
+```bash
+cd frontend
+npm install
 ```
-cd server
+
+Create `frontend/.env` with your configuration:
+
+```env
+VITE_BASE_URL=http://localhost:4000
+
+
+---
+
+## Running the Application
+
+### Start the backend
+
+```bash
+cd Backend
+node server.js
+```
+
+### Start the frontend
+
+```bash
+cd frontend
 npm run dev
 ```
 
-Start the frontend client:
+### Access the app
 
-```
-cd client
-npm start
-```
-
-The application should now run locally at:
-
-```
-http://localhost:3000
-```
+- Frontend: `http://localhost:5173`
+- Backend API: `http://localhost:4000`
 
 ---
 
@@ -193,10 +220,5 @@ http://localhost:3000
 
 ---
 
-# 🤝 Contributing
 
-Contributions are welcome! Please fork the repository and submit a pull request for any enhancements or bug fixes.
 
----
-
-⭐ If you like this project, consider giving it a star on GitHub!
