@@ -1,102 +1,104 @@
+# 🚖 DashRide – Smart Ride Booking Platform
 
-# DashRide — Ride Booking Platform
-
-Lightweight full-stack ride-hailing demo built with React (Vite) and Node/Express + MongoDB. Implements user/captain authentication, realtime ride requests via Socket.IO, and map-based fare calculations.
-
-**This README**: quick setup, minimal file layout, and run commands.
-
-**Security note**: never commit real secrets. Replace placeholder values in `Backend/.env` and `frontend/.env` with your own keys.
+DashRide is a **MERN-based real-time ride booking platform** that connects riders with nearby captains (drivers) using live location tracking and WebSockets. The platform features **real-time ride allocation**, **hybrid fare bidding**, **live GPS tracking**, and **safety-focused features** such as an SOS alert system and women-only ride option.
 
 ---
 
-**Quick Links**
-- **Frontend**: [frontend](frontend)
-- **Backend**: [Backend](Backend)
+## 📌 Features
+
+### 🚗 Real-Time Ride Booking
+- Book rides by selecting pickup and destination locations.
+- Real-time captain allocation using Socket.IO.
+- Instant ride request notifications.
+
+### 💰 Hybrid Fare Bidding
+- Nearby captains place fare bids.
+- Riders compare bids and choose their preferred captain.
+- Dynamic pricing based on driver availability.
+
+### 📍 Live Location Tracking
+- Track captain's live location throughout the ride.
+- Continuous location updates using WebSockets.
+- Real-time route monitoring.
+
+### 🚨 Emergency SOS
+- One-click emergency button.
+- Sends one of four predefined emergency messages.
+- Shares the rider's current location for immediate assistance.
+
+### 👩 Women-Only Ride
+- Option to request women-only rides.
+- Enhances safety and comfort for female passengers.
+
+### 🔐 Secure Authentication
+- JWT-based authentication.
+- Password hashing using bcrypt.
+- Role-based access for Riders and Captains.
+
+### 📜 Ride History
+- View completed rides.
+- Track ride status and trip details.
 
 ---
 
-**Short Project Layout**
+# 🏗️ Tech Stack
 
-```
-DashRide-main/
-├─ Backend/           # Express API, Socket.IO, Mongoose models
-│  ├─ controllers/
-│  ├─ services/
-│  ├─ models/
-│  ├─ routes/
-│  ├─ app.js
-│  └─ server.js
-├─ frontend/          # Vite + React SPA
-│  ├─ src/
-│  ├─ public/
-│  └─ vite.config.js
-├─ .gitignore
-└─ README.md
-```
+## Frontend
+- React.js
+- Tailwind CSS
 
----
+## Backend
+- Node.js
+- Express.js
+- Socket.IO
 
-**Prerequisites**
-- Node.js v16+ and npm
-- MongoDB (Atlas or local)
+## Database
+- MongoDB
+- Mongoose
 
----
+## Authentication
+- JWT
+- bcrypt
 
-**Backend — env template**
-Create `Backend/.env` (do NOT commit this file):
-
-```env
-# MongoDB connection string (replace with your credentials/URI)
-DB_CONNECT=your_mongodb_connection_string
-
-# JWT secret for signing tokens
-JWT_SECRET=your_jwt_secret
-
-
-
-# Server port (optional)
-PORT=4000
-```
-
+## Other Technologies
+- MongoDB Geospatial Indexing (2dsphere)
+- REST APIs
+- Geolocation API
 
 ---
 
-**Frontend — env template**
-Create `frontend/.env`:
 
-```env
-VITE_BASE_URL=http://localhost:4000
-```
 
----
+# 🔧 Installation
 
-**Install & Run**
+## Clone Repository
 
-Start backend:
 ```bash
-cd Backend
-npm install
-node server.js
+git clone https://github.com/yourusername/dashride.git
 ```
 
-Start frontend (dev):
+---
+
+## Install Frontend
+
 ```bash
-cd frontend
+cd client
 npm install
 npm run dev
 ```
 
-Build frontend for production:
+---
+
+## Install Backend
+
 ```bash
-cd frontend
-npm run build
+cd server
+npm install
+npm start
 ```
 
-Access the app:
-- Frontend: http://localhost:5173
-- Backend API: http://localhost:4000
-
 ---
 
 
----
+
+This project is developed for educational and learning purposes.
